@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO RIDE — GPS Intelligent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --green: #1D9E75;
+  --green-light: #E1F5EE;
+  --green-dark: #0F6E56;
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --bg: #0a0f0d;
+  --bg2: #111a15;
+  --bg3: #16231b;
+  --surface: #1a2b22;
+  --surface2: #223322;
+  --border: rgba(29,158,117,0.18);
+  --border2: rgba(29,158,117,0.35);
+  --text: #e8f5ef;
+  --text2: #8bb89f;
+  --text3: #4d7a62;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+.light-mode {
+  --bg: #f4faf7;
+  --bg2: #eaf5ef;
+  --bg3: #dff0e8;
+  --surface: #ffffff;
+  --surface2: #f0faf5;
+  --border: rgba(29,158,117,0.15);
+  --border2: rgba(29,158,117,0.4);
+  --text: #0d1f16;
+  --text2: #3d7a5a;
+  --text3: #8ab39b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--sans); background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* ── LANDING PAGE ── */
+#landing {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+#landing::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+#landing::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24,95,165,0.08) 0%, transparent 70%);
+  bottom: -50px; right: -50px;
+  pointer-events: none;
+}
+.landing-logo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; color: white;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 40px rgba(29,158,117,0.4);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 40px rgba(29,158,117,0.4); }
+  50% { box-shadow: 0 0 70px rgba(29,158,117,0.6); }
+}
+.landing-title {
+  font-family: var(--mono);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -2px;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.landing-title span { color: var(--green); }
+.landing-tag {
+  font-size: 14px;
+  color: var(--text2);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  font-family: var(--mono);
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  max-width: 700px;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.feat-card i { font-size: 24px; color: var(--green); margin-bottom: 8px; display: block; }
+.feat-card h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.feat-card p { font-size: 11px; color: var(--text2); }
+.price-block {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.price-label { font-size: 12px; color: var(--text2); letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono); margin-bottom: 8px; }
+.price-amount { font-family: var(--mono); font-size: 4rem; font-weight: 700; color: var(--green); line-height: 1; margin-bottom: 4px; }
+.price-amount span { font-size: 1.5rem; vertical-align: top; margin-top: 8px; display: inline-block; }
+.price-sub { font-size: 12px; color: var(--text3); margin-bottom: 1.5rem; }
+.btn-buy {
+  width: 100%;
+  padding: 14px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+.btn-buy:hover { background: var(--green-dark); transform: translateY(-1px); }
+.btn-demo {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--green);
+  padding: 12px 32px;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.btn-demo:hover { background: var(--surface); }
+
+/* ── APP ── */
+#app { display: none; min-height: 100vh; background: var(--bg); }
+
+.app-header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.app-logo { display: flex; align-items: center; gap: 10px; }
+.app-logo-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+.app-logo-text { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--text); }
+.header-actions { display: flex; gap: 8px; }
+.icon-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 14px; transition: all 0.2s; }
+.icon-btn:hover, .icon-btn.active { background: var(--green); color: white; border-color: var(--green); }
+
+/* TABS */
+.tabs { display: flex; background: var(--bg2); border-bottom: 1px solid var(--border); }
+.tab { flex: 1; padding: 12px; text-align: center; font-size: 11px; font-family: var(--mono); color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; letter-spacing: 1px; text-transform: uppercase; }
+.tab.active { color: var(--green); border-bottom-color: var(--green); }
+.tab i { display: block; font-size: 16px; margin-bottom: 3px; }
+
+/* SCREENS */
+.screen { display: none; padding: 16px; }
+.screen.active { display: block; }
+
+/* SEARCH */
+.search-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.search-row { display: flex; align-items: center; gap: 10px; }
+.search-row input {
+  flex: 1; background: transparent; border: none; font-family: var(--sans); font-size: 14px; color: var(--text); outline: none;
+}
+.search-row input::placeholder { color: var(--text3); }
+.search-dot { width: 8px; height: 8px; border-radius: 50%; }
+.search-divider { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.search-divider-line { flex: 1; height: 1px; background: var(--border); }
+.search-swap { width: 26px; height: 26px; background: var(--bg3); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 11px; }
+
+/* VEHICLE + MODE */
+.toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.toggle-btn { flex: 1; padding: 9px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-family: var(--mono); color: var(--text2); transition: all 0.15s; }
+.toggle-btn.active-green { border-color: var(--green); color: var(--green); background: rgba(29,158,117,0.08); }
+.toggle-btn.active-blue { border-color: var(--blue); color: #5ba0e0; background: rgba(24,95,165,0.08); }
+
+/* MAP */
+.map-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  background: #1a2b22;
+  position: relative;
+}
+.map-wrap canvas { display: block; width: 100%; height: 240px; }
+.map-overlay { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.map-btn { width: 30px; height: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 13px; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+.stat-val { font-family: var(--mono); font-size: 20px; font-weight: 700; }
+.stat-lbl { font-size: 10px; color: var(--text2); margin-top: 3px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ROUTE CARDS */
+.route-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  margin-bottom: 8px;
+}
+.route-card.sel-eco { border-color: var(--green); }
+.route-card.sel-fast { border-color: var(--blue); }
+.rc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.rc-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: var(--mono); }
+.badge-eco { background: rgba(29,158,117,0.15); color: var(--green); }
+.badge-fast { background: rgba(24,95,165,0.15); color: #5ba0e0; }
+.rc-stats { display: flex; gap: 12px; font-size: 11px; color: var(--text2); }
+.rc-stats span { display: flex; align-items: center; gap: 4px; }
+
+/* BATTERY */
+.battery-section { margin-bottom: 14px; }
+.battery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.battery-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.battery-title { font-size: 13px; font-weight: 600; }
+.battery-pct { font-family: var(--mono); font-size: 22px; font-weight: 700; }
+.battery-bar-wrap { background: var(--bg3); border-radius: 6px; height: 10px; overflow: hidden; margin-bottom: 8px; }
+.battery-bar { height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+.battery-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); }
+.batt-slider-wrap { margin-top: 12px; }
+.batt-slider-wrap label { font-size: 11px; color: var(--text2); display: block; margin-bottom: 4px; }
+input[type=range] { width: 100%; accent-color: var(--green); }
+
+/* GO BTN */
+.go-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.2s;
+  margin-top: 14px;
+}
+.go-btn:hover { background: var(--green-dark); }
+
+/* NAVIGATION ACTIVE */
+.nav-active {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: none;
+}
+.nav-active.show { display: flex; align-items: center; justify-content: space-between; }
+.nav-instruction { font-family: var(--mono); font-size: 13px; color: white; }
+.nav-stop { background: rgba(255,255,255,0.2); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 11px; cursor: pointer; font-family: var(--mono); }
+
+/* HISTORY */
+.history-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hist-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.hist-info { flex: 1; }
+.hist-route { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.hist-meta { font-size: 11px; color: var(--text2); }
+.hist-stats { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--green); }
+.section-title { font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+
+/* SETTINGS */
+.setting-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.setting-label { font-size: 13px; }
+.setting-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.toggle-switch { width: 42px; height: 22px; background: var(--bg3); border-radius: 11px; cursor: pointer; position: relative; transition: background 0.2s; border: 1px solid var(--border); }
+.toggle-switch.on { background: var(--green); }
+.toggle-switch::after { content: ''; position: absolute; width: 16px; height: 16px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s; }
+.toggle-switch.on::after { left: 22px; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.screen.active { animation: fadeIn 0.25s ease; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ LANDING PAGE ═══════════════════ -->
+<div id="landing">
+  <div class="landing-logo"><i class="fas fa-leaf"></i></div>
+  <div class="landing-title">ECO<span>RIDE</span></div>
+  <div class="landing-tag">GPS Trottinette &amp; Vélo</div>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <i class="fas fa-map-marked-alt"></i>
+      <h3>Carte interactive</h3>
+      <p>Carte OpenStreetMap avec pistes cyclables</p>
+    </div>
+    <div class="feat-card">
+      <i class="fas fa-bolt"></i>
+      <h3>Économie d'énergie</h3>
+      <p>Itinéraires optimisés pour votre batterie</p>
+    </div>
+    <div class="feat-card">
+      <i class="fas fa-battery-three-quarters"></i>
+      <h3>Niveau batterie</h3>
+      <p>Estimation autonomie en temps réel</p>
+    </div>
+    <div class="feat-card">
+      <i class="fas fa-history"></i>
+      <h3>Historique</h3>
+      <p>Consultez vos trajets passés</p>
+    </div>
+    <div class="feat-card">
+      <i class="fas fa-moon"></i>
+      <h3>Mode nuit</h3>
+      <p>Interface adaptée à la conduite nocturne</p>
+    </div>
+    <div class="feat-card">
+      <i class="fas fa-route"></i>
+      <h3>Multimode</h3>
+      <p>Rapide, économique ou plat selon vos besoins</p>
+    </div>
+  </div>
+
+  <div class="price-block">
+    <div class="price-label">Accès complet</div>
+    <div class="price-amount"><span>€</span>5</div>
+    <div class="price-sub">Paiement unique · Mises à jour incluses</div>
+    <button class="btn-buy" onclick="showApp()">
+      <i class="fas fa-download"></i> &nbsp;OBTENIR L'APPLICATION
+    </button>
+  </div>
+  <button class="btn-demo" onclick="showApp()">Essayer la démo gratuite →</button>
+</div>
+
+<!-- ═══════════════════ APPLICATION ═══════════════════ -->
+<div id="app">
+  <div class="app-header">
+    <div class="app-logo">
+      <div class="app-logo-icon"><i class="fas fa-leaf"></i></div>
+      <div class="app-logo-text">ECORIDE</div>
+    </div>
+    <div class="header-actions">
+      <div class="icon-btn" id="night-btn" title="Mode nuit" onclick="toggleNight()"><i class="fas fa-moon"></i></div>
+      <div class="icon-btn" title="Accueil" onclick="showLanding()"><i class="fas fa-home"></i></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('gps')"><i class="fas fa-map-marked-alt"></i>GPS</div>
+    <div class="tab" onclick="showTab('battery')"><i class="fas fa-battery-half"></i>Batterie</div>
+    <div class="tab" onclick="showTab('history')"><i class="fas fa-history"></i>Historique</div>
+    <div class="tab" onclick="showTab('settings')"><i class="fas fa-cog"></i>Réglages</div>
+  </div>
+
+  <!-- GPS SCREEN -->
+  <div class="screen active" id="screen-gps">
+
+    <div class="nav-active" id="nav-active">
+      <div>
+        <div class="nav-instruction" id="nav-instr">↑ Continuez tout droit — 200m</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:3px" id="nav-remain">Arrivée dans 12 min</div>
+      </div>
+      <button class="nav-stop" onclick="stopNav()">Arrêter</button>
+    </div>
+
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-dot" style="background:var(--green);min-width:8px"></div>
+        <input type="text" id="from-input" placeholder="Point de départ..." value="Place Bellecour, Lyon">
+      </div>
+      <div class="search-divider">
+        <div class="search-divider-line"></div>
+        <div class="search-swap" onclick="swapPoints()"><i class="fas fa-exchange-alt" style="transform:rotate(90deg)"></i></div>
+        <div class="search-divider-line"></div>
+      </div>
+      <div class="search-row">
+        <div class="search-dot" style="background:#5ba0e0;min-width:8px"></div>
+        <input type="text" id="to-input" placeholder="Destination..." value="Parc de la Tête d'Or">
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <button class="toggle-btn active-green" id="v-scooter" onclick="setVehicle('scooter')"><i class="fas fa-skating"></i> Trottinette</button>
+      <button class="toggle-btn" id="v-bike" onclick="setVehicle('bike')"><i class="fas fa-bicycle"></i> Vélo</button>
+    </div>
+
+    <div class="toggle-row">
+      <button class="toggle-btn active-blue" id="m-eco" onclick="setMode('eco')"><i class="fas fa-leaf"></i> Éco</button>
+      <button class="toggle-btn" id="m-fast" onclick="setMode('fast')"><i class="fas fa-bolt"></i> Rapide</button>
+      <button class="toggle-btn" id="m-flat" onclick="setMode('flat')"><i class="fas fa-arrows-alt-h"></i> Plat</button>
+    </div>
+
+    <div class="map-wrap">
+      <canvas id="map-canvas" width="800" height="480"></canvas>
+      <div class="map-overlay">
+        <div class="map-btn" title="Zoom +" onclick="mapZoom(1)"><i class="fas fa-plus"></i></div>
+        <div class="map-btn" title="Zoom -" onclick="mapZoom(-1)"><i class="fas fa-minus"></i></div>
+        <div class="map-btn" title="Centrer" onclick="mapCenter()"><i class="fas fa-crosshairs"></i></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="s-dist" style="color:var(--green)">3.2<span style="font-size:12px">km</span></div>
+        <div class="stat-lbl">Distance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="s-time" style="color:#5ba0e0">14<span style="font-size:12px">min</span></div>
+        <div class="stat-lbl">Durée</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="s-energy" style="color:var(--green)">-32<span style="font-size:12px">%</span></div>
+        <div class="stat-lbl">Énergie</div>
+      </div>
+    </div>
+
+    <div class="route-card sel-eco" id="rc-eco" onclick="selectRoute('eco')">
+      <div class="rc-head">
+        <div class="rc-title" style="color:var(--green)"><i class="fas fa-leaf"></i> Via pistes cyclables <span class="badge badge-eco">Recommandé</span></div>
+      </div>
+      <div class="rc-stats">
+        <span><i class="fas fa-clock"></i> <span id="eco-time">14 min</span></span>
+        <span><i class="fas fa-bolt"></i> <span id="eco-energy">-32% énergie</span></span>
+        <span><i class="fas fa-mountain"></i> +5m</span>
+      </div>
+    </div>
+
+    <div class="route-card" id="rc-fast" onclick="selectRoute('fast')">
+      <div class="rc-head">
+        <div class="rc-title" style="color:#5ba0e0"><i class="fas fa-bolt"></i> Itinéraire direct <span class="badge badge-fast">+Rapide</span></div>
+      </div>
+      <div class="rc-stats">
+        <span><i class="fas fa-clock"></i> <span id="fast-time">10 min</span></span>
+        <span><i class="fas fa-bolt"></i> énergie std</span>
+        <span><i class="fas fa-mountain"></i> +18m</span>
+      </div>
+    </div>
+
+    <button class="go-btn" id="go-btn" onclick="startNav()">
+      <i class="fas fa-navigation"></i> LANCER LA NAVIGATION
+    </button>
+  </div>
+
+  <!-- BATTERY SCREEN -->
+  <div class="screen" id="screen-battery">
+    <div class="section-title">Niveau batterie</div>
+    <div class="battery-card" style="margin-bottom:14px">
+      <div class="battery-header">
+        <div>
+          <div class="battery-title">Batterie actuelle</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="batt-status">Bonne autonomie</div>
+        </div>
+        <div class="battery-pct" id="batt-pct" style="color:var(--green)">75%</div>
+      </div>
+      <div class="battery-bar-wrap">
+        <div class="battery-bar" id="batt-bar" style="width:75%;background:var(--green)"></div>
+      </div>
+      <div class="battery-info">
+        <span id="batt-km">~18 km restants</span>
+        <span id="batt-time">~54 min</span>
+      </div>
+      <div class="batt-slider-wrap">
+        <label>Ajuster le niveau : <b id="slider-val">75%</b></label>
+        <input type="range" min="0" max="100" value="75" id="batt-slider" oninput="updateBattery(this.value)">
+      </div>
+    </div>
+
+    <div class="section-title">Estimation par trajet</div>
+    <div class="battery-card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="text-align:center;padding:12px;background:var(--bg3);border-radius:var(--radius-sm)">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Mode Éco</div>
+          <div style="font-family:var(--mono);font-size:22px;color:var(--green)" id="est-eco">-8%</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">consommé</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bg3);border-radius:var(--radius-sm)">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Mode Rapide</div>
+          <div style="font-family:var(--mono);font-size:22px;color:var(--amber)" id="est-fast">-14%</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">consommé</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text2);text-align:center">
+        Trajet : Place Bellecour → Parc T. d'Or (3.2 km)
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY SCREEN -->
+  <div class="screen" id="screen-history">
+    <div class="section-title">Trajets récents</div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- SETTINGS SCREEN -->
+  <div class="screen" id="screen-settings">
+    <div class="section-title">Préférences</div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Mode nuit automatique</div>
+        <div class="setting-sub">Active après 20h</div>
+      </div>
+      <div class="toggle-switch on" id="set-night" onclick="toggleSetting(this)"></div>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Alertes batterie faible</div>
+        <div class="setting-sub">Notification sous 20%</div>
+      </div>
+      <div class="toggle-switch on" id="set-batt-alert" onclick="toggleSetting(this)"></div>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Pistes cyclables prioritaires</div>
+        <div class="setting-sub">Évite les routes à voiture</div>
+      </div>
+      <div class="toggle-switch on" id="set-bike-lanes" onclick="toggleSetting(this)"></div>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Éviter les côtes</div>
+        <div class="setting-sub">Préfère les itinéraires plats</div>
+      </div>
+      <div class="toggle-switch" id="set-no-hills" onclick="toggleSetting(this)"></div>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Guidage vocal</div>
+        <div class="setting-sub">Instructions vocales GPS</div>
+      </div>
+      <div class="toggle-switch on" id="set-voice" onclick="toggleSetting(this)"></div>
+    </div>
+
+    <div class="section-title" style="margin-top:20px">Véhicule par défaut</div>
+    <div class="toggle-row">
+      <button class="toggle-btn active-green" id="def-scooter" onclick="setDefaultVehicle('scooter')"><i class="fas fa-skating"></i> Trottinette</button>
+      <button class="toggle-btn" id="def-bike" onclick="setDefaultVehicle('bike')"><i class="fas fa-bicycle"></i> Vélo</button>
+    </div>
+
+    <div style="margin-top:20px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-align:center">
+      <div style="font-size:11px;color:var(--text2);margin-bottom:4px">ECO RIDE GPS v1.0</div>
+      <div style="font-size:11px;color:var(--text3)">Licence personnelle · Mises à jour incluses</div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<script>
+// ── STATE ──
+let vehicle = 'scooter', mode = 'eco', selectedRoute = 'eco';
+let nightMode = true, navigating = false;
+let zoom = 1, offsetX = 0, offsetY = 0;
+let navInterval = null;
+let batteryLevel = 75;
+
+const routeData = {
+  scooter: {
+    eco:  { dist: '3.2', time: '14', energy: '-32', eco_e: '-8%', fast_e: '-14%' },
+    fast: { dist: '2.8', time: '10', energy: '-5',  eco_e: '-6%', fast_e: '-11%' },
+    flat: { dist: '3.6', time: '16', energy: '-40', eco_e: '-9%', fast_e: '-16%' }
+  },
+  bike: {
+    eco:  { dist: '3.4', time: '18', energy: '-38', eco_e: '-5%', fast_e: '-10%' },
+    fast: { dist: '2.8', time: '13', energy: '-8',  eco_e: '-4%', fast_e: '-9%' },
+    flat: { dist: '3.8', time: '21', energy: '-45', eco_e: '-6%', fast_e: '-12%' }
+  }
+};
+
+const historyData = [
+  { icon:'🛴', from:'Hôtel de Ville', to:'Gare Part-Dieu', dist:'2.1 km', time:'9 min', date:'Aujourd\'hui, 08:32', mode:'Éco' },
+  { icon:'🚲', from:'Vieux-Lyon', to:'Confluence', dist:'3.8 km', time:'22 min', date:'Hier, 17:15', mode:'Plat' },
+  { icon:'🛴', from:'Croix-Rousse', to:'Bellecour', dist:'2.6 km', time:'11 min', date:'Hier, 09:05', mode:'Rapide' },
+  { icon:'🚲', from:'Presqu\'île', to:'Brotteaux', dist:'1.9 km', time:'14 min', date:'22/01, 14:40', mode:'Éco' },
+  { icon:'🛴', from:'Jean Macé', to:'Saxe-Gambetta', dist:'1.3 km', time:'6 min', date:'21/01, 18:20', mode:'Éco' },
+];
+
+const navInstructions = [
+  '↑ Continuez tout droit — 200m',
+  '↰ Tournez à gauche — Rue de la Ré.',
+  '↑ Piste cyclable — 400m',
+  '↱ Tournez à droite — Quai du Rhône',
+  '↑ Longe le parc — 300m',
+  '✓ Arrivée au Parc Tête d\'Or'
+];
+
+// ── LANDING / APP SWITCH ──
+function showApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  setTimeout(drawMap, 50);
+  buildHistory();
+}
+function showLanding() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+}
+
+// ── TABS ──
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const tabs = ['gps','battery','history','settings'];
+    t.classList.toggle('active', tabs[i] === tab);
+  });
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+tab).classList.add('active');
+  if (tab === 'gps') setTimeout(drawMap, 50);
+}
+
+// ── VEHICLE & MODE ──
+function setVehicle(v) {
+  vehicle = v;
+  ['scooter','bike'].forEach(x => {
+    document.getElementById('v-'+x).classList.toggle('active-green', x === v);
+  });
+  updateStats();
+}
+function setMode(m) {
+  mode = m;
+  ['eco','fast','flat'].forEach(x => {
+    document.getElementById('m-'+x).classList.toggle('active-blue', x === m);
+  });
+  updateStats(); drawMap();
+}
+function setDefaultVehicle(v) {
+  ['scooter','bike'].forEach(x => {
+    document.getElementById('def-'+x).classList.toggle('active-green', x === v);
+  });
+}
+
+// ── STATS UPDATE ──
+function updateStats() {
+  const d = routeData[vehicle][mode];
+  document.getElementById('s-dist').innerHTML = d.dist + '<span style="font-size:12px">km</span>';
+  document.getElementById('s-time').innerHTML = d.time + '<span style="font-size:12px">min</span>';
+  const eVal = parseInt(d.energy);
+  document.getElementById('s-energy').style.color = eVal < -15 ? 'var(--green)' : 'var(--amber)';
+  document.getElementById('s-energy').innerHTML = d.energy + '<span style="font-size:12px">%</span>';
+  document.getElementById('eco-time').textContent = d.time + ' min';
+  document.getElementById('eco-energy').textContent = d.energy + '% énergie';
+  document.getElementById('est-eco').textContent = d.eco_e;
+  document.getElementById('est-fast').textContent = d.fast_e;
+}
+
+// ── ROUTE SELECT ──
+function selectRoute(r) {
+  selectedRoute = r;
+  document.getElementById('rc-eco').className = 'route-card' + (r === 'eco' ? ' sel-eco' : '');
+  document.getElementById('rc-fast').className = 'route-card' + (r === 'fast' ? ' sel-fast' : '');
+}
+
+// ── SWAP ──
+function swapPoints() {
+  const a = document.getElementById('from-input');
+  const b = document.getElementById('to-input');
+  [a.value, b.value] = [b.value, a.value];
+}
+
+// ── MAP CANVAS ──
+function drawMap() {
+  const canvas = document.getElementById('map-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // fond
+  ctx.fillStyle = nightMode ? '#1a2b22' : '#d4edda';
+  ctx.fillRect(0,0,W,H);
+
+  // grille routes secondaires
+  ctx.strokeStyle = nightMode ? '#243d2e' : '#b8dcc0';
+  ctx.lineWidth = 6;
+  [120,220,320,420,520,620].forEach(x => { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); });
+  [80,180,280,380].forEach(y => { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); });
+
+  // routes principales
+  ctx.strokeStyle = nightMode ? '#2d4a38' : '#a0cca8';
+  ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.moveTo(0,240); ctx.lineTo(W,240); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(400,0); ctx.lineTo(400,H); ctx.stroke();
+
+  // bâtiments
+  const blocs = [[40,40,80,60],[160,30,70,50],[540,50,90,70],[620,200,80,60],[60,280,60,80],[300,300,100,60],[480,300,80,70],[160,150,60,40]];
+  blocs.forEach(([x,y,w,h]) => {
+    ctx.fillStyle = nightMode ? '#223a2c' : '#c5e0c8';
+    ctx.strokeStyle = nightMode ? '#2d4a38' : '#9fcba5';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x,y,w,h,4); ctx.fill(); ctx.stroke();
+  });
+
+  // parc
+  ctx.fillStyle = nightMode ? 'rgba(29,158,117,0.18)' : 'rgba(29,158,117,0.25)';
+  ctx.beginPath(); ctx.ellipse(620,100,100,80,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = nightMode ? 'rgba(29,158,117,0.4)' : 'rgba(29,158,117,0.6)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(620,100,100,80,0,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle = nightMode ? '#5dc9a0' : '#0F6E56';
+  ctx.font = '12px DM Sans'; ctx.textAlign = 'center';
+  ctx.fillText('Parc T. d\'Or', 620, 105);
+
+  // ROUTE ÉCO (verte)
+  ctx.strokeStyle = mode === 'eco' ? '#1D9E75' : 'rgba(29,158,117,0.3)';
+  ctx.lineWidth = mode === 'eco' ? 5 : 3;
+  ctx.setLineDash([12, 6]);
+  ctx.beginPath();
+  ctx.moveTo(130,380);
+  ctx.bezierCurveTo(130,280, 200,220, 280,200);
+  ctx.bezierCurveTo(360,180, 480,160, 580,120);
+  ctx.bezierCurveTo(600,110, 615,105, 620,100);
+  ctx.stroke();
+
+  // ROUTE RAPIDE (bleue)
+  ctx.strokeStyle = mode === 'fast' ? '#5ba0e0' : 'rgba(91,160,224,0.3)';
+  ctx.lineWidth = mode === 'fast' ? 5 : 3;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(130,380);
+  ctx.lineTo(130,240);
+  ctx.lineTo(400,240);
+  ctx.lineTo(400,100);
+  ctx.lineTo(620,100);
+  ctx.stroke();
+
+  // ROUTE PLATE (amber)
+  ctx.strokeStyle = mode === 'flat' ? '#EF9F27' : 'rgba(239,159,39,0.25)';
+  ctx.lineWidth = mode === 'flat' ? 5 : 2;
+  ctx.setLineDash([6,4]);
+  ctx.beginPath();
+  ctx.moveTo(130,380);
+  ctx.lineTo(130,320);
+  ctx.bezierCurveTo(130,310, 200,300, 320,280);
+  ctx.bezierCurveTo(440,260, 550,200, 580,130);
+  ctx.bezierCurveTo(600,115, 615,106, 620,100);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Marqueur DÉPART
+  ctx.fillStyle = '#1D9E75';
+  ctx.beginPath(); ctx.arc(130,380,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'white'; ctx.font = 'bold 11px Space Mono'; ctx.textAlign = 'center';
+  ctx.fillText('A', 130, 384);
+
+  // Marqueur ARRIVÉE
+  ctx.fillStyle = '#5ba0e0';
+  ctx.beginPath(); ctx.arc(620,100,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'white';
+  ctx.fillText('B', 620, 104);
+
+  // Légende
+  ctx.fillStyle = nightMode ? 'rgba(17,26,21,0.85)' : 'rgba(255,255,255,0.9)';
+  ctx.beginPath(); ctx.roundRect(10,10,180,30,6); ctx.fill();
+  ctx.strokeStyle = nightMode ? 'rgba(29,158,117,0.3)' : 'rgba(29,158,117,0.4)';
+  ctx.lineWidth = 0.5; ctx.stroke();
+  ctx.font = '11px Space Mono'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#1D9E75'; ctx.fillRect(16,21,20,3);
+  ctx.fillStyle = nightMode ? '#8bb89f' : '#3d7a5a'; ctx.fillText('Éco', 42, 28);
+  ctx.fillStyle = '#5ba0e0'; ctx.fillRect(80,21,20,3);
+  ctx.fillStyle = nightMode ? '#8bb89f' : '#3d7a5a'; ctx.fillText('Rapide', 106, 28);
+  ctx.fillStyle = '#EF9F27'; ctx.fillRect(158,21,14,3);
+  ctx.fillStyle = nightMode ? '#8bb89f' : '#3d7a5a'; ctx.fillText('Plat', 176, 28);
+}
+
+// ── ZOOM ──
+function mapZoom(dir) { zoom = Math.max(0.5, Math.min(2.5, zoom + dir*0.2)); drawMap(); }
+function mapCenter() { offsetX = 0; offsetY = 0; drawMap(); }
+
+// ── NAVIGATION ──
+let navStep = 0;
+function startNav() {
+  navigating = true; navStep = 0;
+  document.getElementById('nav-active').classList.add('show');
+  document.getElementById('go-btn').textContent = '✓ En cours de navigation...';
+  document.getElementById('go-btn').style.background = 'var(--green-dark)';
+  updateNavStep();
+  navInterval = setInterval(() => {
+    navStep = (navStep + 1) % navInstructions.length;
+    updateNavStep();
+    if (navStep === navInstructions.length - 1) { setTimeout(stopNav, 3000); }
+  }, 4000);
+}
+function updateNavStep() {
+  const d = routeData[vehicle][mode];
+  const remaining = Math.max(0, parseInt(d.time) - Math.floor(navStep * parseInt(d.time) / navInstructions.length));
+  document.getElementById('nav-instr').textContent = navInstructions[navStep];
+  document.getElementById('nav-remain').textContent = navStep < navInstructions.length-1 ? `Arrivée dans ${remaining} min` : '✓ Destination atteinte !';
+}
+function stopNav() {
+  if (navInterval) clearInterval(navInterval);
+  navigating = false;
+  document.getElementById('nav-active').classList.remove('show');
+  document.getElementById('go-btn').innerHTML = '<i class="fas fa-navigation"></i> LANCER LA NAVIGATION';
+  document.getElementById('go-btn').style.background = 'var(--green)';
+  if (navStep === navInstructions.length-1) addToHistory();
+}
+function addToHistory() {
+  const from = document.getElementById('from-input').value || 'Départ';
+  const to = document.getElementById('to-input').value || 'Arrivée';
+  const d = routeData[vehicle][mode];
+  const now = new Date();
+  historyData.unshift({
+    icon: vehicle === 'scooter' ? '🛴' : '🚲',
+    from, to,
+    dist: d.dist + ' km',
+    time: d.time + ' min',
+    date: 'Maintenant',
+    mode: mode === 'eco' ? 'Éco' : mode === 'fast' ? 'Rapide' : 'Plat'
+  });
+  buildHistory();
+}
+
+// ── HISTORY ──
+function buildHistory() {
+  const list = document.getElementById('history-list');
+  list.innerHTML = '';
+  historyData.forEach(h => {
+    list.innerHTML += `
+    <div class="history-item">
+      <div class="hist-icon">${h.icon}</div>
+      <div class="hist-info">
+        <div class="hist-route">${h.from} → ${h.to}</div>
+        <div class="hist-meta">${h.date} · Mode ${h.mode}</div>
+      </div>
+      <div class="hist-stats">${h.dist}<br><span style="color:var(--text2)">${h.time}</span></div>
+    </div>`;
+  });
+}
+
+// ── BATTERY ──
+function updateBattery(v) {
+  batteryLevel = parseInt(v);
+  const pct = batteryLevel;
+  document.getElementById('batt-pct').textContent = pct + '%';
+  document.getElementById('slider-val').textContent = pct + '%';
+  const bar = document.getElementById('batt-bar');
+  bar.style.width = pct + '%';
+  bar.style.background = pct > 50 ? 'var(--green)' : pct > 20 ? 'var(--amber)' : '#e24b4a';
+  document.getElementById('batt-pct').style.color = pct > 50 ? 'var(--green)' : pct > 20 ? 'var(--amber)' : '#e24b4a';
+  const km = Math.round(pct * 0.24);
+  const min = km * 3;
+  document.getElementById('batt-km').textContent = `~${km} km restants`;
+  document.getElementById('batt-time').textContent = `~${min} min`;
+  document.getElementById('batt-status').textContent = pct > 70 ? 'Bonne autonomie' : pct > 30 ? 'Autonomie réduite' : '⚠ Batterie faible !';
+}
+
+// ── NIGHT MODE ──
+function toggleNight() {
+  nightMode = !nightMode;
+  document.body.classList.toggle('light-mode', !nightMode);
+  document.getElementById('night-btn').classList.toggle('active', nightMode);
+  drawMap();
+}
+
+// ── SETTINGS TOGGLE ──
+function toggleSetting(el) { el.classList.toggle('on'); }
+
+// ── INIT ──
+updateStats();
+document.getElementById('night-btn').classList.add('active');
+</script>
+</body>
+</html>
